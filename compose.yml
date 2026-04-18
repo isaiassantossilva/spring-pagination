@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:17.7-alpine3.22
+    environment:
+      POSTGRES_USER: spring-pagination
+      POSTGRES_PASSWORD: spring-pagination
+      POSTGRES_DB: spring-pagination
+#    volumes:
+#      - postgresql_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: '1GB'
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spring-pagination -d spring-pagination"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+#volumes:
+#  postgresql_data:

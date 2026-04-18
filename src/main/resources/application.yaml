@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: spring-pagination
+
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+        default-page-size: 10
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/spring-pagination}
+    username: ${SPRING_DATASOURCE_USERNAME:spring-pagination}
+    password: ${SPRING_DATASOURCE_PASSWORD:spring-pagination}
+
+  jpa:
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
